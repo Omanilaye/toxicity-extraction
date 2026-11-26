@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Secrets - never commit your API key
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+.antigravity/
+.DS_Store
+Thumbs.db
+
+# Large or regenerated docling output (uncomment if you don't want it on GitHub)
+# outputs/
+
+# Source paper is free-access but not openly licensed; keep it local
+data/paper/*.pdf
+
+# docling output with the paper's full text: regenerate with src/parse_pdf.py
+outputs/paper*.md
+outputs/agent_log.jsonl

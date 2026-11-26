@@ -1,0 +1,6 @@
+docling
+pydantic
+pandas
+python-dotenv
+anthropic
+tabulate

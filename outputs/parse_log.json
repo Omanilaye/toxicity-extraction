@@ -1,0 +1,25 @@
+{
+  "pdf": "data\\paper\\paper.pdf",
+  "pages": 12,
+  "tables": [
+    {
+      "index": 1,
+      "page": 3,
+      "rows": 4,
+      "cols": 3
+    },
+    {
+      "index": 2,
+      "page": 5,
+      "rows": 10,
+      "cols": 3
+    },
+    {
+      "index": 3,
+      "page": 6,
+      "rows": 9,
+      "cols": 6
+    }
+  ],
+  "markdown_chars": 33253
+}

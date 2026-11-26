@@ -1,0 +1,36 @@
+ecotox_chemical,element,species,endpoint,value_mg_l,hours,ref,status,extracted_mg_l,test_condition,supported,reason
+Zinc chloride (ZnCl2),Zn,daphnia magna,EC50,0.55,48.0,170005,found,0.55,control (no chelator),True,
+Sulfuric acid copper(2+) salt (1:1),Cu,daphnia magna,EC50,0.0054,48.0,170005,found,0.0054,control (no chelator),True,
+"Arsenic acid (H3AsO4), Disodium salt",As,daphnia magna,EC50,2.3,48.0,170005,found,2.3,control (no chelator),False,
+"Nitric acid, Lead (2+) salt (2:1)",Pb,daphnia magna,EC50,0.4,48.0,170005,found,0.4,control (no chelator),True,
+"Nitric acid, Cadmium salt (2:1)",Cd,daphnia magna,EC50,0.008,48.0,170005,found,0.008,control (no chelator),True,
+,Cu,daphnia magna,EC50,,48.0,,extra,1.6,EDTA 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Zn,daphnia magna,EC50,,48.0,,extra,3.5,EDTA 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Pb,daphnia magna,EC50,,48.0,,extra,4.0,EDTA 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Cd,daphnia magna,EC50,,48.0,,extra,1.8,EDTA 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,As,daphnia magna,EC50,,48.0,,extra,1.3,EDTA 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Cu,daphnia magna,EC50,,48.0,,extra,1.5,NTA 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Zn,daphnia magna,EC50,,48.0,,extra,4.6,NTA 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Pb,daphnia magna,EC50,,48.0,,extra,1.6,NTA 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Cd,daphnia magna,EC50,,48.0,,extra,3.2,NTA 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Cu,daphnia magna,EC50,,48.0,,extra,1.9,IDA 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Zn,daphnia magna,EC50,,48.0,,extra,4.4,IDA 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Pb,daphnia magna,EC50,,48.0,,extra,1.3,IDA 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Cd,daphnia magna,EC50,,48.0,,extra,0.029,IDA 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,As,daphnia magna,EC50,,48.0,,extra,1.7,IDA 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Cu,daphnia magna,EC50,,48.0,,extra,0.11,Citric acid 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Zn,daphnia magna,EC50,,48.0,,extra,0.89,Citric acid 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Pb,daphnia magna,EC50,,48.0,,extra,0.51,Citric acid 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Cd,daphnia magna,EC50,,48.0,,extra,0.051,Citric acid 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,As,daphnia magna,EC50,,48.0,,extra,2.8,Citric acid 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Cu,daphnia magna,EC50,,48.0,,extra,0.03,Aspartic acid 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Zn,daphnia magna,EC50,,48.0,,extra,1.1,Aspartic acid 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Cu,daphnia magna,EC50,,48.0,,extra,0.095,Humic acid 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Zn,daphnia magna,EC50,,48.0,,extra,0.69,Humic acid 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Pb,daphnia magna,EC50,,48.0,,extra,0.28,Humic acid 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Cd,daphnia magna,EC50,,48.0,,extra,0.062,Humic acid 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,As,daphnia magna,EC50,,48.0,,extra,1.8,Humic acid 10 mg/L,True,"in the paper, not in ECOTOX (treatment, not control)"
+,Cu,daphnia magna,EC50,,48.0,,extra,0.072,Lignite-NOM1 (TOC-matched to 10 mg/L humic acid),True,"in the paper, not in ECOTOX (treatment, not control)"
+,Zn,daphnia magna,EC50,,48.0,,extra,0.33,Lignite-NOM1 (TOC-matched to 10 mg/L humic acid),True,"in the paper, not in ECOTOX (treatment, not control)"
+,Cu,daphnia magna,EC50,,48.0,,extra,0.038,Lignite-NOM2 (TOC-matched to 10 mg/L humic acid),True,"in the paper, not in ECOTOX (treatment, not control)"
+,Zn,daphnia magna,EC50,,48.0,,extra,0.5,Lignite-NOM2 (TOC-matched to 10 mg/L humic acid),True,"in the paper, not in ECOTOX (treatment, not control)"
