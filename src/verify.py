@@ -1,11 +1,11 @@
-"""Step 5: check every extracted record against the parsed text. No LLM involved.
+"""Step 4: check every extracted record against the parsed text. No LLM involved.
 
 Three checks per record:
   1. quote_found     the evidence_quote occurs in paper.md or one of the table .md files
   2. value_in_quote  the value is one of the numbers in the quote (number match, not substring)
   3. column_ok       for table-row quotes: the value sits in the column for that chemical
 
-Also reports the course skeleton's naive check, to show what it misses.
+Also reports a naive substring check, to show what it misses.
 
 Reads  outputs/paper.md, outputs/tables/*.md, outputs/extraction.json
 Writes outputs/verification.csv
@@ -89,7 +89,7 @@ def column_check(rec: dict, tables: dict[str, list[str]]) -> str:
 
 
 def naive_check(rec: dict, source: str) -> bool:
-    """The course skeleton's is_supported(): substring match on text and value."""
+    """Naive check: the quote is a substring of the text and str(value) is a substring of the quote."""
     def norm(s: str) -> str:
         return " ".join(s.split()).lower()
     quote = norm(rec["evidence_quote"])
@@ -152,7 +152,7 @@ def main() -> None:
 
     n = len(df)
     print(f"{df.supported.sum()} of {n} records supported by the text (strict check)")
-    print(f"{df.naive_supported.sum()} of {n} pass the course skeleton's naive check")
+    print(f"{df.naive_supported.sum()} of {n} pass the naive substring check")
     print(f"  quote found:     {df.quote_found.sum()}/{n}")
     print(f"  value in quote:  {df.value_in_quote.sum()}/{n}")
     print(f"  CI in quote:     {df.ci_in_quote.sum()}/{n}")

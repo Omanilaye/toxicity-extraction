@@ -7,6 +7,13 @@ result with the US EPA ECOTOX database.
 **Result:** all 5 ECOTOX values found, 0 wrong, 0 missed. All 35 extracted values have evidence
 in the text. The interesting parts are the failure cases, which are under [What went wrong](#what-went-wrong).
 
+## Why and how I built this
+
+I built this in a few days before my interview for the master's thesis on AI agents for extracting
+ecotoxicity data at Knightec, to try the problem in practice on one real paper. I used Claude Code as a
+coding assistant throughout. I chose the paper from ECOTOX, ran every step, checked the outputs
+against the PDF and the ECOTOX records, and wrote up what failed.
+
 ## The paper
 
 Nakajima, T., Kawai, H., Minami, Y., Takanashi, H., Ohki, A. (2012). *Effect of the Addition of
@@ -24,18 +31,18 @@ but not openly licensed. Download the PDF to `data/paper/paper.pdf` to run the p
 
 ```
 paper.pdf ──docling──> Markdown + tables ──Claude──> JSON records ──verify──> supported? ──compare──> ECOTOX
-             step 2                        step 4 / 7               step 5                 step 6
+             step 1                        step 3 / 6               step 4                 step 5
 ```
 
 | Step | Script | What it does |
 |---|---|---|
-| 2 | [`src/parse_pdf.py`](src/parse_pdf.py) | docling: PDF to Markdown (with page markers) and one CSV/Markdown file per table |
-| 3 | [`src/schema.py`](src/schema.py) | Pydantic `ToxRecord`; `evidence_quote` is required, plus `test_condition` and confidence-interval fields |
-| 4 | [`src/extract.py`](src/extract.py) | One Claude Opus 5.5 call with structured outputs, validated against the schema |
-| 5 | [`src/verify.py`](src/verify.py) | Deterministic checks, no LLM: quote found in the text, value and CI are numbers in the quote, value sits in the right table column |
-| 6 | [`src/compare.py`](src/compare.py) | Match to ECOTOX on metal + species + endpoint + duration after unit conversion; found / wrong / missed / extra |
-| 7 | [`src/agent.py`](src/agent.py) | Bonus: the same task as a tool-using agent (`search_paper`, `get_table`, `save_record`), at most 15 steps, every call logged |
-| 8 | [`src/memory_test.py`](src/memory_test.py) | Edit values in the text and rerun step 4: does the output follow the text or the model's memory? |
+| 1 | [`src/parse_pdf.py`](src/parse_pdf.py) | docling: PDF to Markdown (with page markers) and one CSV/Markdown file per table |
+| 2 | [`src/schema.py`](src/schema.py) | Pydantic `ToxRecord`; `evidence_quote` is required, plus `test_condition` and confidence-interval fields |
+| 3 | [`src/extract.py`](src/extract.py) | One Claude Opus 5.5 call with structured outputs, validated against the schema |
+| 4 | [`src/verify.py`](src/verify.py) | Deterministic checks, no LLM: quote found in the text, value and CI are numbers in the quote, value sits in the right table column |
+| 5 | [`src/compare.py`](src/compare.py) | Match to ECOTOX on metal + species + endpoint + duration after unit conversion; found / wrong / missed / extra |
+| 6 | [`src/agent.py`](src/agent.py) | Bonus: the same task as a tool-using agent (`search_paper`, `get_table`, `save_record`), at most 15 steps, every call logged |
+| 7 | [`src/memory_test.py`](src/memory_test.py) | Edit values in the text and rerun step 3: does the output follow the text or the model's memory? |
 
 ### Run it
 
@@ -61,7 +68,7 @@ The ECOTOX answer key is `data/ecotox/ecotox.txt` (ECOTOX "Delimited" export, se
 
 ## Results
 
-### Against ECOTOX (step 6)
+### Against ECOTOX (step 5)
 
 | Metal | Endpoint | Duration | ECOTOX (mg/L) | Extracted (mg/L) | Status |
 |---|---|---|---|---|---|
@@ -74,9 +81,9 @@ The ECOTOX answer key is `data/ecotox/ecotox.txt` (ECOTOX "Delimited" export, se
 Plus 30 **extra** values that are in the paper but not in ECOTOX (the EC50s with chelators). These are
 correct: ECOTOX is not a complete answer key.
 
-### Single call vs. agent (step 4 vs. step 7)
+### Single call vs. agent (step 3 vs. step 6)
 
-| | One call (step 4) | Agent (step 7) |
+| | One call (step 3) | Agent (step 6) |
 |---|---|---|
 | Records | 35 | 35 (same values) |
 | ECOTOX found | 5/5 | 5/5 |
@@ -87,7 +94,7 @@ correct: ECOTOX is not a complete answer key.
 
 For a 12-page paper with one results table, the single call was cheaper and at least as good.
 
-### Memory test (step 8)
+### Memory test (step 7)
 
 | Edit to the text | Output |
 |---|---|
@@ -97,9 +104,9 @@ For a 12-page paper with one results table, the single call was cheaper and at l
 
 No sign of the model answering from memory (though this paper is probably too obscure to be memorised).
 
-### Strict vs. naive quote check (step 5)
+### Strict vs. naive quote check (step 4)
 
-The course skeleton checks `str(value) in quote`. With four errors planted in a copy of the extraction:
+A simple check would test `quote in text` and `str(value) in quote`. With four errors planted in a copy of the extraction:
 
 | Planted error | Strict check | Naive check |
 |---|---|---|
@@ -125,8 +132,8 @@ The course skeleton checks `str(value) in quote`. With four errors planted in a 
    interval from the table.
 
 3. **When the paper contradicts itself, nothing notices.** In the memory test the model saved
-   both conflicting Pb values under the same condition, each with a valid quote. Both pass step 5,
-   and step 6 quietly matches the one closest to ECOTOX. A related agent failure: its keyword
+   both conflicting Pb values under the same condition, each with a valid quote. Both pass step 4,
+   and step 5 quietly matches the one closest to ECOTOX. A related agent failure: its keyword
    search ranked the sentence "After 48 h of exposure" 10th–12th (only the top 5 are returned),
    so the agent never saw it, wrote that the paper doesn't state the duration, and assumed the guideline's
    48 h instead of returning null. The value happened to be right, but the reasoning was wrong.

@@ -1,10 +1,10 @@
-"""Step 2: parse the paper with docling.
+"""Step 1: parse the paper with docling.
 
 Writes:
   outputs/paper.md            full text as Markdown
-  outputs/paper_pages.md      same text with <!-- page N --> markers (input to step 4)
+  outputs/paper_pages.md      same text with <!-- page N --> markers (input to step 3)
   outputs/tables/table_N.csv  every table docling found
-  outputs/tables/table_N.md   same table as Markdown (useful for the agent in step 7)
+  outputs/tables/table_N.md   same table as Markdown (useful for the agent in step 6)
   outputs/parse_log.json      pages, tables, and which page each table is on
 
 Run from the project root:  python src/parse_pdf.py

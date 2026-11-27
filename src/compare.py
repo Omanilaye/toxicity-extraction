@@ -1,4 +1,4 @@
-"""Step 6: compare extracted records with the ECOTOX export (the answer key).
+"""Step 5: compare extracted records with the ECOTOX export (the answer key).
 
 Match on species + endpoint + duration + metal, after converting units:
   concentration -> mg/L, duration -> hours.
@@ -6,7 +6,7 @@ Each ECOTOX row becomes  found / wrong value / missed;  each unmatched extracted
 record becomes  extra  (in the paper but not in ECOTOX).
 
 Reads  data/ecotox/*.txt (ECOTOX "Delimited" export), outputs/extraction.json,
-       outputs/verification.csv (optional, from step 5)
+       outputs/verification.csv (optional, from step 4)
 Writes outputs/comparison.csv and outputs/comparison.md (table for the README)
 
 Run from the project root:  python src/compare.py [outputs/extraction_agent.json]

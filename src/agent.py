@@ -1,4 +1,4 @@
-"""Step 7 (bonus): the same extraction as an agent with tools instead of the full text.
+"""Step 6 (bonus): the same extraction as an agent with tools instead of the full text.
 
 The model never sees the whole paper. It gets three tools:
   search_paper(query)  keyword search over text chunks (a very small RAG)

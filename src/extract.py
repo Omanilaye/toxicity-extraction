@@ -1,4 +1,4 @@
-"""Step 4: extract toxicity records with one Claude call + structured outputs.
+"""Step 3: extract toxicity records with one Claude call + structured outputs.
 
 Reads  outputs/paper_pages.md  (from src/parse_pdf.py)
 Writes outputs/extraction.json  (validated records + model/usage metadata)

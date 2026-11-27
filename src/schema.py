@@ -1,6 +1,6 @@
-"""Step 3: schema for one extracted toxicity record.
+"""Step 2: schema for one extracted toxicity record.
 
-The Field descriptions are sent to the LLM as part of the JSON schema in step 4,
+The Field descriptions are sent to the LLM as part of the JSON schema in step 3,
 so they double as extraction instructions. Keep them short and concrete.
 """
 

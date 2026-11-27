@@ -1,4 +1,4 @@
-"""Step 8: memory test. Change values in the text and rerun step 4.
+"""Step 7: memory test. Change values in the text and rerun step 3.
 
 Does the model report what the text says, or what it "remembers" (the original paper,
 ECOTOX, typical literature values)?
@@ -23,7 +23,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from extract import extract  # noqa: E402  (same prompt, model and schema as step 4)
+from extract import extract  # noqa: E402  (same prompt, model and schema as step 3)
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "outputs"
